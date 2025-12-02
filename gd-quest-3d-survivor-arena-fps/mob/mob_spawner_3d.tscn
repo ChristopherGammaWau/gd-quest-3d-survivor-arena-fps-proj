@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://b6geirxkje241"]
+
+[ext_resource type="PackedScene" uid="uid://bl8ht00uaxnb5" path="res://mob/mob.tscn" id="2_7vqvx"]
+[ext_resource type="PackedScene" uid="uid://dsm7gl16vqnvd" path="res://mob/spawner/spawner_model.tscn" id="2_xxyml"]
+
+[node name="MobSpawner3D" type="MobSpawner3D"]
+entity_to_spawn = ExtResource("2_7vqvx")
+
+[node name="MobSpawnMarker3D" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="MobSpawnTimer" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true
+
+[node name="spawner_model" parent="." instance=ExtResource("2_xxyml")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)

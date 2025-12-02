@@ -1,0 +1,83 @@
+[gd_scene load_steps=9 format=3 uid="uid://bn40aog4m0rfb"]
+
+[ext_resource type="PackedScene" uid="uid://cetloyppccs7n" path="res://player/player.tscn" id="1_80nbo"]
+[ext_resource type="Texture2D" uid="uid://bos7rridjkps1" path="res://level/checkboard.png" id="1_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://b6geirxkje241" path="res://mob/mob_spawner_3d.tscn" id="3_feb5d"]
+[ext_resource type="PackedScene" uid="uid://ovlg31fxio82" path="res://game_ui.tscn" id="4_fc0e3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_feb5d"]
+albedo_color = Color(0.34715125, 0.7919919, 0.43715692, 1)
+albedo_texture = ExtResource("1_e2o6t")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fc0e3"]
+albedo_color = Color(0.85886675, 0.5184275, 1, 1)
+albedo_texture = ExtResource("1_e2o6t")
+uv1_triplanar = true
+
+[sub_resource type="Environment" id="Environment_fc0e3"]
+background_mode = 1
+background_color = Color(0.5137255, 0.83137256, 0.95686275, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.87937397, 0.8334482, 0.7581585, 1)
+tonemap_mode = 2
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.5137255, 0.83137256, 0.95686275, 1)
+fog_density = 1.0
+fog_height = 0.5
+fog_height_density = 0.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_feb5d"]
+
+[node name="Game" type="Node3D"]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -5, -11.5)
+use_collision = true
+size = Vector3(34, 10, 33)
+material = SubResource("StandardMaterial3D_feb5d")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -5, -11.5)
+use_collision = true
+size = Vector3(34, 10, 33)
+material = SubResource("StandardMaterial3D_feb5d")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 0, -12)
+use_collision = true
+size = Vector3(1, 10, 4)
+material = SubResource("StandardMaterial3D_fc0e3")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.5, 0, -3)
+use_collision = true
+size = Vector3(1, 10, 4)
+material = SubResource("StandardMaterial3D_fc0e3")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 0, -8)
+use_collision = true
+size = Vector3(1, 10, 4)
+material = SubResource("StandardMaterial3D_fc0e3")
+
+[node name="Player" parent="." instance=ExtResource("1_80nbo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 4, 3)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_fc0e3")
+
+[node name="Test" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Test"]
+shape = SubResource("BoxShape3D_feb5d")
+
+[node name="MobSpawner3D" parent="." instance=ExtResource("3_feb5d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -7)
+
+[node name="GameUi" parent="." instance=ExtResource("4_fc0e3")]
